@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elevate Labs - Innovative Solutions for Tomorrow</title>
+    <title>Elevate Labs - Innovative Solutions</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -332,6 +332,73 @@
             font-size: 1.5rem;
         }
 
+        /* Call to Action Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .white-button {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .white-button:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .outline-button {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .outline-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
         /* Footer */
         footer {
             background: var(--dark);
@@ -467,6 +534,19 @@
         @media (max-width: 768px) {
             nav ul {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                gap: 15px;
+            }
+            
+            nav ul.active {
+                display: flex;
             }
             
             .mobile-menu-btn {
@@ -488,6 +568,11 @@
             .left   { transform: rotateY(-90deg) translateZ(125px); }
             .top    { transform: rotateX(90deg) translateZ(125px); }
             .bottom { transform: rotateX(-90deg) translateZ(125px); }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
         }
 
         @media (max-width: 576px) {
@@ -503,7 +588,7 @@
                 font-size: 1rem;
             }
             
-            .cta-button, .secondary-button {
+            .cta-button, .secondary-button, .white-button, .outline-button {
                 padding: 10px 20px;
                 font-size: 14px;
             }
@@ -523,6 +608,10 @@
             .left   { transform: rotateY(-90deg) translateZ(100px); }
             .top    { transform: rotateX(90deg) translateZ(100px); }
             .bottom { transform: rotateX(-90deg) translateZ(100px); }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
@@ -536,7 +625,7 @@
             </a>
             
             <nav>
-                <ul>
+                <ul id="nav-menu">
                     <li><a href="#">Home</a></li>
                     <li><a href="#">Solutions</a></li>
                     <li><a href="#">Products</a></li>
@@ -547,7 +636,7 @@
             
             <button class="cta-button">Get Started</button>
             
-            <button class="mobile-menu-btn">
+            <button class="mobile-menu-btn" id="mobile-menu-toggle">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
@@ -614,6 +703,20 @@
         </div>
     </section>
 
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Business?</h2>
+                <p>Join thousands of companies that have elevated their operations with our cutting-edge solutions.</p>
+                <div class="cta-buttons">
+                    <button class="white-button">Get Started Now</button>
+                    <button class="outline-button">Schedule a Demo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -665,9 +768,32 @@
     </footer>
 
     <script>
-        // Simple animation for the mobile menu button
-        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
-            alert('Mobile menu would open here. This is a demonstration.');
+        // Mobile menu toggle functionality
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        
+        mobileMenuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            
+            // Change icon based on menu state
+            const icon = mobileMenuToggle.querySelector('i');
+            if (navMenu.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('nav') && !event.target.closest('.mobile-menu-btn')) {
+                navMenu.classList.remove('active');
+                const icon = mobileMenuToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
         });
         
         // Add scroll effect to header
@@ -681,6 +807,33 @@
                 header.style.background = 'rgba(255, 255, 255, 0.95)';
             }
         });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        const icon = mobileMenuToggle.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
     </script>
 </body>
 </html>
+  
